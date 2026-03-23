@@ -1,0 +1,44 @@
+MODULE ControlDemo;
+VAR
+  n, result: INTEGER;
+
+PROCEDURE Factorial(x: INTEGER): INTEGER;
+
+    PROCEDURE Dec(n: INTEGER): INTEGER;
+    BEGIN
+        RETURN n - 1;
+    END Dec;
+
+BEGIN
+    IF x = 0 THEN
+        RETURN 1;
+    ELSE
+        RETURN x * Factorial(Dec(x));
+    END;
+END Factorial;
+
+PROCEDURE DemoControl;
+VAR i: INTEGER;
+BEGIN
+  FOR i := 1 TO 5 DO
+    IF i MOD 2 = 0 THEN
+      Print("Even");
+    ELSE
+      Print("Odd");
+    END;
+
+    CASE i OF
+      1,3,5 : Print("Odd number");
+      2,4   : Print("Even number");
+    ELSE
+      Print("Other value");
+    END;
+  END;
+END DemoControl;
+
+BEGIN
+  n := 5;
+  result := Factorial(n);
+  Print(result);
+  DemoControl();
+END ControlDemo.

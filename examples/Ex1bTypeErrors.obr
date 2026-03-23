@@ -1,0 +1,14 @@
+MODULE TypeErrors;
+VAR
+  i : INTEGER;
+  r : REAL;
+  s : STRING;
+BEGIN
+  i := 1;
+  r := 2.5;
+  s := "x";
+
+  i := r;     
+  r := i;     
+  i := s;      
+END TypeErrors.

@@ -1,0 +1,34 @@
+MODULE TypesDemo;
+VAR
+  gi : INTEGER;
+  gr : REAL;
+  gs : STRING;
+
+PROCEDURE IncInt(x: INTEGER): INTEGER;
+BEGIN
+  RETURN x + 1;
+END IncInt;
+
+PROCEDURE AddReal(x: REAL): REAL;
+BEGIN
+  RETURN x + 2.5;
+END AddReal;
+
+PROCEDURE EchoStr(s: STRING): STRING;
+BEGIN
+  RETURN s;
+END EchoStr;
+
+BEGIN
+  gi := 10;
+  gr := 3.14;
+  gs := "Hello";
+
+  gi := IncInt(gi);
+  gr := AddReal(gr);
+  gs := EchoStr(gs);
+
+  Print(gi);
+  Print(gr);
+  Print(gs);
+END TypesDemo.

@@ -1,0 +1,21 @@
+MODULE ConversionsDemo;
+VAR
+  i : INTEGER;
+  r : REAL;
+  s : STRING;
+
+BEGIN
+  i := 10;
+  r := INT_TO_REAL(i);
+  s := INT_TO_STR(i);
+
+  Print(i);
+  Print(r);
+  Print(s);
+
+  i := STR_TO_INT("42");
+  Print(i);
+
+  i := REAL_TO_INT(3.14);
+  Print(i);
+END ConversionsDemo.

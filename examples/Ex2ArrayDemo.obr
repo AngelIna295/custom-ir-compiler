@@ -1,0 +1,32 @@
+MODULE ArrayDemo;
+VAR
+  a : ARRAY [3,3] OF INTEGER;
+
+PROCEDURE MakeTable(): ARRAY [3,3] OF INTEGER;
+VAR
+  t : ARRAY [3,3] OF INTEGER;
+  i, j : INTEGER;
+BEGIN
+  FOR i := 0 TO 2 DO
+    FOR j := 0 TO 2 DO
+      t[i,j] := i * j;
+    END;
+  END;
+  RETURN t;
+END MakeTable;
+
+PROCEDURE PrintArray(m: ARRAY [3,3] OF INTEGER);
+VAR i, j: INTEGER;
+BEGIN
+  FOR i := 0 TO 2 DO
+    FOR j := 0 TO 2 DO
+      Print(m[i,j]);
+    END;
+  END;
+END PrintArray;
+
+BEGIN
+  a := MakeTable();     
+  a[0,0] := 999;       
+  PrintArray(a);         
+END ArrayDemo.

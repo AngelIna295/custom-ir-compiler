@@ -1,0 +1,8 @@
+build/
+bin/
+*.exe
+*.o
+*.class
+*.log
+node_modules/
+.env

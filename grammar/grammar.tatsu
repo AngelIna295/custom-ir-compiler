@@ -1,0 +1,107 @@
+# =======================
+# Oberon-like subset grammar for TatSu
+# =======================
+
+start = module $ ;
+
+module = "MODULE" ident ";" { declaration } "BEGIN" { statement ";" } "END" ident "." ;
+
+# -----------------------
+# Declarations
+# -----------------------
+declaration = const_decl | var_decl | procedure_decl ;
+
+const_decl = "CONST" { ident "=" expression ";" } ;
+var_decl   = "VAR" { ident_list ":" type ";" } ;
+
+procedure_decl =
+    "PROCEDURE" ident [ "(" [ formal_params ] ")" ] [ ":" type ] ";" 
+    { declaration }
+    "BEGIN" { statement ";" } "END" ident ";" ;
+
+formal_params = param { ";" param } ;
+param = [ "VAR" ] ident_list ":" type ;
+
+ident_list = ident { "," ident } ;
+
+# -----------------------
+# Types
+# -----------------------
+type = simple_type | array_type ;
+simple_type = "INTEGER" | "REAL" | "STRING" ;
+array_type = "ARRAY" "[" expression { "," expression } "]" "OF" simple_type ;
+
+# -----------------------
+# Statements
+# -----------------------
+statement =
+      assignment
+    | if_stmt
+    | while_stmt
+    | for_stmt
+    | case_stmt 
+    | procedure_call_stmt
+    | return_stmt
+    | var_decl   
+    ;
+
+case_stmt =
+    "CASE" expression "OF"
+        case_branch { case_branch }
+        [ "ELSE" { statement ";" } ]
+    "END"
+    ;
+
+case_branch = literal { "," literal } ":" { statement ";" } ;
+
+literal = number | string ;
+
+assignment = designator ":=" expression ;
+designator = ident { "[" expression { "," expression } "]" } ;
+
+procedure_call_stmt = ident "(" [ expr_list ] ")" ;
+expr_list = expression { "," expression } ;
+
+if_stmt =
+    "IF" expression "THEN" { statement ";" }
+    { "ELSIF" expression "THEN" { statement ";" } }
+    [ "ELSE" { statement ";" } ]
+    "END" ;
+
+while_stmt = "WHILE" expression "DO" { statement ";" } "END" ;
+
+for_stmt =
+    "FOR" ident ":=" expression "TO" expression [ "BY" expression ] "DO"
+    { statement ";" }
+    "END" ;
+
+return_stmt = "RETURN" [ expression ] ;
+
+# -----------------------
+# Expressions (with priorities)
+# -----------------------
+expression = simple_expr [ relation simple_expr ] ;
+relation = "=" | "#" | "<" | "<=" | ">" | ">=" ;
+
+simple_expr = [ ("+" | "-") ] term { add_op term } ;
+add_op = "+" | "-" | "OR" ;
+
+term = factor { mul_op factor } ;
+mul_op = "*" | "/" | "DIV" | "MOD" | "AND" ;
+
+factor =
+      ident "(" [ expr_list ] ")"   
+    | designator
+    | number
+    | string
+    | "(" expression ")"
+    | unary ;
+
+unary = ("+" | "-") factor ;
+
+# -----------------------
+# Lexical rules
+# -----------------------
+ident   = /[A-Za-z_][A-Za-z0-9_]*/ ;
+number  = /\d+(\.\d+)?/ ;
+string  = /"[^"]*"/ ;
